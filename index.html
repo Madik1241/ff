@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Dark Modules UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f1117;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 900px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-weight: 400;
+      color: #aaa;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #161a22;
+      padding: 30px 20px;
+      border-radius: 15px;
+      transition: 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: #1c212b;
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px;
+      border-radius: 10px;
+    }
+
+    .green { background: #2ecc71; }
+    .blue { background: #3498db; }
+    .purple { background: #9b59b6; }
+    .yellow { background: #f1c40f; }
+    .red { background: #e74c3c; }
+    .cyan { background: #1abc9c; }
+
+    .title {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #ccc;
+    }
+
+    .desc {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .slider {
+      margin-bottom: 40px;
+    }
+
+    input[type="range"] {
+      width: 200px;
+    }
+
+    .status {
+      margin-top: 10px;
+      color: #888;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="slider">
+    <input type="range" min="0" max="100" value="50" id="range">
+    <div class="status">STABLE</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon green"></div>
+      <div class="title">WALL_SCAN</div>
+      <div class="desc">Scanning environment data</div>
+    </div>
+
+    <div class="card">
+      <div class="icon blue"></div>
+      <div class="title">MAGNETIC_FIELD</div>
+      <div class="desc">Detecting magnetic signals</div>
+    </div>
+
+    <div class="card">
+      <div class="icon purple"></div>
+      <div class="title">EXTRACTION_CORE</div>
+      <div class="desc">Processing system output</div>
+    </div>
+
+    <div class="card">
+      <div class="icon red"></div>
+      <div class="title">CONTROL</div>
+      <div class="desc">Manual override panel</div>
+    </div>
+
+    <div class="card">
+      <div class="icon yellow"></div>
+      <div class="title">LIFE_SUPPORT</div>
+      <div class="desc">Monitoring vital systems</div>
+    </div>
+
+    <div class="card">
+      <div class="icon cyan"></div>
+      <div class="title">NETWORK</div>
+      <div class="desc">Connection stability check</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const range = document.getElementById("range");
+  const status = document.querySelector(".status");
+
+  range.addEventListener("input", () => {
+    if (range.value < 30) {
+      status.textContent = "LOW";
+    } else if (range.value < 70) {
+      status.textContent = "STABLE";
+    } else {
+      status.textContent = "HIGH";
+    }
+  });
+</script>
+
+</body>
+</html>
